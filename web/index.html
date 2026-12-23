@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f0f12">
+  <title>StreamFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="preconnect" href="https://upload.wikimedia.org">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="sf-app-root" class="sf-app">
+    <canvas id="ambient" class="ambient" width="64" height="36" aria-hidden="true"></canvas>
+    <header class="topbar">
+      <div class="topbar-start">
+        <button id="menu-toggle" class="icon-button" data-icon="menu" data-tip="Menu" aria-label="Toggle sidebar" aria-controls="sidebar"></button>
+        <button id="back-button" class="icon-button" data-action="close-player" data-icon="left" data-tip="Back to browsing" aria-label="Go back to browsing" hidden></button>
+        <a class="brand" href="#" data-nav="home" aria-label="StreamFlow home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.600c0-.9 1-1.500 1.800-1l9 6.300c.7.500.7 1.500 0 2l-9 6.300c-.8.500-1.800-.1-1.800-1z" fill="currentColor"/></svg></span>
+          <strong>StreamFlow</strong>
+        </a>
+      </div>
+      <form id="search-form" class="search-wrap" role="search">
+        <label class="search-box">
+          <span class="search-lead" data-icon="search"></span>
+          <input id="search-input" type="search" placeholder="Search cartoons, movies, live TV" autocomplete="off" aria-label="Search">
+          <kbd>/</kbd>
+        </label>
+        <button class="search-submit" type="submit" data-icon="search" data-tip="Search" aria-label="Search"></button>
+        <div id="search-results" class="search-results" hidden></div>
+      </form>
+      <div class="topbar-actions">
+        <button class="icon-button hide-small" data-nav="add" data-icon="plus" data-tip="Add a stream" aria-label="Add a stream"></button>
+        <button id="sync-button" class="icon-button hide-small" data-icon="refresh" data-tip="Ping all sources" aria-label="Ping all sources"></button>
+        <button id="theme-toggle" class="icon-button" data-tip="Light or dark theme" aria-label="Toggle light and dark theme"><span id="theme-glyph"></span></button>
+        <button id="notifications-button" class="icon-button hide-small" data-icon="bell" data-tip="Engine events" aria-label="Recent engine events"></button>
+        <div id="notification-panel" class="popover" hidden></div>
+      </div>
+    </header>
+
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
+    <aside id="sidebar" class="sidebar">
+      <nav id="sidebar-nav" class="sidebar-nav" aria-label="Main navigation"></nav>
+      <button class="engine-card" data-nav="sources" data-tip="Engine status" aria-label="Open source status">
+        <span class="engine-heading"><i class="engine-dot"></i><strong>C++ engine</strong><span id="ping-badge" class="ping-badge">— ms</span></span>
+        <span class="engine-stats"><span id="source-stat">—</span><span id="thread-stat">—</span></span>
+      </button>
+    </aside>
+
+    <main class="main-shell">
+      <div id="page-content" class="page-content"></div>
+    </main>
+
+    <section id="player-modal" class="watch" aria-hidden="true" aria-label="Now playing">
+      <div id="player-card" class="watch-inner"></div>
+    </section>
+  </div>
+
+  <div id="provider-info-modal" class="modal-backdrop" aria-hidden="true">
+    <section class="provider-info-card" role="dialog" aria-modal="true" aria-labelledby="provider-info-title">
+      <button class="icon-button modal-close" data-action="close-provider-info" data-icon="close" aria-label="Close availability"></button>
+      <div id="provider-info-content"></div>
+    </section>
+  </div>
+  <dialog id="confirm-dialog" class="confirm-dialog" role="alertdialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <form method="dialog">
+      <span class="confirm-symbol" data-icon="trash"></span>
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-message"></p>
+      <div class="confirm-actions">
+        <button class="button" value="cancel">Cancel</button>
+        <button class="button button-danger" id="confirm-accept" value="confirm"></button>
+      </div>
+    </form>
+  </dialog>
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="/vendor/dash.min.js"></script>
+  <script src="/vendor/hls.min.js"></script>
+  <script src="/icons.js"></script>
+  <script src="/swiper.js"></script>
+  <script src="/archive.js"></script>
+  <script src="/preview.js"></script>
+  <script src="/player-ui.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

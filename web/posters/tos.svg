@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#311042"/>
+      <stop offset="55%" stop-color="#5b21b6"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="400" fill="url(#glow)"/>
+  <polygon points="520,60 590,180 450,180" fill="#ffffff" fill-opacity="0.06"/>
+  <text x="40" y="72" fill="#d8b4fe" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" letter-spacing="3">OPEN CINEMA · SCI-FI</text>
+  <text x="40" y="210" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="46" font-weight="800">Tears of Steel</text>
+  <text x="40" y="252" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="20">Cyberpunk Short · 1080p HLS / DASH</text>
+</svg>

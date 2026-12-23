@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3f0d1d"/>
+      <stop offset="55%" stop-color="#be123c"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="520" cy="120" r="70" fill="#ffffff" fill-opacity="0.08"/>
+  <text x="40" y="72" fill="#fda4af" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" letter-spacing="3">LIVE BROADCAST · HLS / DASH</text>
+  <text x="40" y="210" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="44" font-weight="800">Live Edge Stream</text>
+  <text x="40" y="252" fill="#ffe4e6" font-family="Segoe UI, sans-serif" font-size="20">Multi-CDN Failover Channel</text>
+</svg>

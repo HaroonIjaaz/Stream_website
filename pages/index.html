@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11131e">
+  <meta name="description" content="StreamFlow is a local-first C++17 media library and multi-source player.">
+  <title>StreamFlow — Local-first media player</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #11131e;
+      --surface: #1a1e2d;
+      --line: #30364c;
+      --text: #f2f4fa;
+      --muted: #b0b6ca;
+      --accent: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 22px 32px;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.65 "Segoe UI", system-ui, sans-serif;
+    }
+    a { color: var(--accent); }
+    header { margin-bottom: 30px; }
+    .eyebrow {
+      color: var(--accent);
+      font: 700 12px/1.4 Consolas, monospace;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 8px 0; font-size: clamp(38px, 8vw, 66px); line-height: 1.05; }
+    h2 { margin: 0 0 8px; font-size: 20px; }
+    p { margin: 8px 0 14px; color: var(--muted); }
+    .intro { max-width: 720px; font-size: 19px; }
+    .notice {
+      margin: 24px 0 32px;
+      border: 1px solid #6c5aab;
+      border-radius: 12px;
+      padding: 16px 18px;
+      background: #211d35;
+      color: var(--text);
+    }
+    .notice p { margin: 4px 0 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    article {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      background: var(--surface);
+    }
+    article p { margin-bottom: 0; font-size: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
+    .button {
+      display: inline-block;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 14px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 650;
+    }
+    .button.primary { border-color: #7856d8; background: #6842d5; }
+    pre {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+      background: #0c0e16;
+      color: #d7d9e3;
+      font-size: 13px;
+    }
+    footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">C++17 · HTML · CSS · JavaScript</div>
+    <h1>StreamFlow</h1>
+    <p class="intro">A local-first media library and multi-source player built around custom data structures and sources you are authorized to use.</p>
+    <div class="actions">
+      <a class="button primary" href="https://github.com/ELAMINATED/StreamFlow">View source on GitHub</a>
+      <a class="button" href="https://github.com/ELAMINATED/StreamFlow#build-and-run">Run StreamFlow locally</a>
+    </div>
+  </header>
+
+  <aside class="notice" aria-label="Hosting limitation">
+    <strong>This GitHub Pages site is a static project overview.</strong>
+    <p>The interactive app requires its C++ API server, which GitHub Pages does not run. Follow the local build instructions to use the complete client, library, and player.</p>
+  </aside>
+
+  <main>
+    <section class="grid" aria-label="Project features">
+      <article>
+        <h2>Local media library</h2>
+        <p>Add direct browser-playable media URLs or import public M3U/JSON feeds you are authorized to use. Your catalog and history stay on your machine.</p>
+      </article>
+      <article>
+        <h2>Provider catalogs</h2>
+        <p>Optional TMDb metadata and regional availability help identify titles; Jamendo provides searchable Creative Commons music. Listings do not grant playback access.</p>
+      </article>
+      <article>
+        <h2>Custom DSA modules</h2>
+        <p>The C++ backend implements its own circular buffer, source-routing heap, linked episode/history structures, hash lookup, and prefix trie.</p>
+      </article>
+      <article>
+        <h2>Authorized playback</h2>
+        <p>Playback uses direct sources supplied by the user. Torrent/debrid scraping, DRM or paywall bypass, and protected stream extraction are not supported.</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="run-title" style="margin-top:32px">
+      <h2 id="run-title">Run the full app on Windows</h2>
+      <p>Install MinGW-w64 with C++17 support, then build and start the local server from the repository root:</p>
+      <pre><code>cmd /c build.bat
+build\StreamServer.exe</code></pre>
+      <p>The client is served at <code>http://127.0.0.1:8080</code>. Press Ctrl+C in the server console to stop it.</p>
+    </section>
+  </main>
+
+  <footer>
+    StreamFlow is an independent project. Optional catalog integrations require the user's own provider credentials and remain subject to each provider's terms.
+  </footer>
+</body>
+</html>

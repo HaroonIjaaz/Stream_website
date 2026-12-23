@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b3a4b"/>
+      <stop offset="55%" stop-color="#274c77"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="75%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="400" fill="url(#glow)"/>
+  <circle cx="510" cy="110" r="88" fill="#ffffff" fill-opacity="0.06"/>
+  <text x="40" y="72" fill="#93c5fd" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" letter-spacing="3">OPEN CINEMA · MOVIE</text>
+  <text x="40" y="210" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="46" font-weight="800">Big Buck Bunny</text>
+  <text x="40" y="252" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="20">Animation · 1080p HLS / DASH</text>
+</svg>
