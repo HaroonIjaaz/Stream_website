@@ -27,7 +27,8 @@ algorithm) and `docs/DSA_EXPLAINED.md` (short text on each structure).
 
 The client is split into `web/app.js` (pages), `player-ui.js` (player controls),
 `preview.js` (card and seek previews), `swiper.js` (draggable rows),
-`archive.js` (Internet Archive search) and `icons.js`.
+`archive.js` (Internet Archive search), `browser-backend.js` (online version, see
+below) and `icons.js`.
 
 ## Requirements
 
@@ -57,6 +58,25 @@ Edge or Chrome app mode when available, and falls back to the default browser.
 Press Ctrl+C in the server console to stop it cleanly. No IDE launch
 configuration is committed; if you add one, run the same build with the
 repository root as the working directory.
+
+## Online version on Vercel
+
+Vercel hosts files and cannot run the C++ server. `vercel.json` therefore
+publishes the `web/` folder together with `data/catalog.txt`, and
+`web/browser-backend.js` answers the `/api/v1` requests inside the browser. It
+uses the same structures as `src/`, written in JavaScript: hash table, trie,
+min-heap, doubly linked list, linked stack and log ring. On `127.0.0.1` the file
+does nothing and the C++ server answers.
+
+Differences from the local version:
+
+- History, My List and added titles are stored in each visitor's own browser.
+- Films come straight from the Internet Archive and Wikimedia without
+  `ChunkStream`, so skipping can take longer.
+- The external player button and the packet buffer routes are not available.
+
+Every push to `main` publishes the site again when the Vercel project is
+connected to this repository.
 
 ## GitHub Pages
 
@@ -188,6 +208,3 @@ The DSA workstreams use `feature/packet-buffer`, `feature/source-routing`,
 `feature/playback-history`, and `feature/stream-lookup`; the client workstream
 uses `feature/web-frontend`. Integrate each branch through review into the
 shared hybrid baseline and keep the API schema in sync with the C++ models.
-#   S t r e a m _ w e b s i t e  
- #   S t r e a m _ w e b s i t e  
- 

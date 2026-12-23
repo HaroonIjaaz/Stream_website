@@ -19,6 +19,9 @@ build/
 .vscode/
 .vs/
 
+# Copied from data/ by the Vercel build
+web/catalog.txt
+
 # Runtime user state
 data/mylist.txt
 data/history.txt

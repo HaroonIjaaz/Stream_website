@@ -51,6 +51,8 @@
   const M3U_PARSE_CHUNK_LINES = 1000;
   const MEDIA_GRID_BATCH_SIZE = 60;
   const STARTUP_TIMEOUT_MS = 25000;
+  // Set by browser-backend.js where the C++ server is not running.
+  const BROWSER_BACKEND = window.SFBackend || null;
   const PROGRESS_KEY = "streamflow_progress_v1";
   const THEME_KEY = "streamflow_theme_v2";
   const SIDEBAR_KEY = "streamflow_sidebar_v1";
@@ -995,7 +997,7 @@
       config.headers["Content-Type"] = "application/json";
       config.body = JSON.stringify(config.body);
     }
-    const response = await fetch(path, config);
+    const response = await (BROWSER_BACKEND ? BROWSER_BACKEND.request(path, config) : fetch(path, config));
     let payload;
     try {
       payload = await response.json();
@@ -1864,7 +1866,7 @@
     if (!banner) return;
     banner.innerHTML = '<span>' + escapeHtml(message) + '</span>' +
       (withOpenSource ? '<button data-action="open-source">Open source page</button>' : "") +
-      (withVlc ? '<button data-action="open-vlc">Open in VLC</button>' : "");
+      (withVlc && !BROWSER_BACKEND ? '<button data-action="open-vlc">Open in VLC</button>' : "");
     banner.classList.add("show");
   }
 
@@ -2031,7 +2033,7 @@
       '" data-save="' + escapeHtml(item.parentId || item.id) + '" data-save-label>' + saveLabel(item.parentId || item.id) + '</button>' +
       (state.historyCount && !item.remote ? action("history-back", "undo", "Previous title") : "") +
       action("open-source", "external", item.remote ? "Archive page" : "Open link") +
-      action("open-vlc", "play", "Open in VLC") +
+      (BROWSER_BACKEND ? "" : action("open-vlc", "play", "Open in VLC")) +
       (state.playerSources.some(isStatsSource)
         ? action("toggle-stats", "text", state.showStats ? "Hide stats text" : "Show stats text") : "") +
       (String(item.id).startsWith("USR-") ? action("remove-title", "trash", "Remove") : ""), "player-actions") + '</div>' +
@@ -2245,7 +2247,7 @@
     const source = state.playerSources.find((entry) => entry.id === state.selectedSourceId);
     if (source) return mountPlayerSource(source, resumePoint(item.id));
     setLoading(false);
-    showPlayerBanner("No source is responding right now. You can try it in VLC.", true);
+    showPlayerBanner("No source is responding right now." + (BROWSER_BACKEND ? "" : " You can try it in VLC."), true);
   }
 
   // ---------- Picture size and buffering ----------
@@ -2320,10 +2322,12 @@
   // than the video on one connection, so the server uses many. Wikimedia sends
   // the whole file after a skip when a browser asks, so the server asks instead.
   function playbackUrl(source) {
-    if (state.directOnly.has(source.url)) return source.url;
+    if (BROWSER_BACKEND || state.directOnly.has(source.url)) return source.url;
     const match = /^https:\/\/(archive\.org\/download|upload\.wikimedia\.org)\/([^?#]+)$/.exec(source.url);
     return match ? (match[1].startsWith("archive") ? "/media/archive/" : "/media/wikimedia/") + match[2] : source.url;
   }
+
+  const isArchiveFile = (url) => /\/media\/archive\/|\/\/archive\.org\/download\//.test(url);
 
   // The file whose frames appear above the seek bar. The smallest size is
   // enough there and leaves the connection to the film itself.
@@ -2355,10 +2359,10 @@
     const format = streamFormat(source);
     if (format === "dash") return null;
     const url = playbackUrl(source);
-    const fromArchive = url.startsWith("/media/archive/");
+    const fromArchive = isArchiveFile(url);
     // Two Archive downloads at once would slow down the film being watched.
     const playing = $("#stream-video");
-    if (fromArchive && playing && playing.currentSrc.includes("/media/archive/")) return null;
+    if (fromArchive && playing && isArchiveFile(playing.currentSrc)) return null;
     return { url: url, hls: format === "hls", startAt: resumePoint(id), skipIntro: !fromArchive && !isLiveItem(item) };
   }
 
@@ -2514,7 +2518,7 @@
       video.load();
     } else if (format === "hls") {
       setLoading(false);
-      showPlayerBanner("This browser cannot play HLS. Try another source or open it in VLC.", true, true);
+      showPlayerBanner("This browser cannot play HLS. Try another source" + (BROWSER_BACKEND ? "." : " or open it in VLC."), true, true);
       return;
     } else if (format === "dash" && window.dashjs &&
         typeof window.dashjs.MediaPlayer === "function") {
@@ -2815,7 +2819,7 @@
       state.logs = stats.logs || state.logs;
       $("#ping-badge").textContent = Math.round(stats.avgRttMs || 0) + " ms";
       $("#source-stat").textContent = stats.nodesOnline + " of " + stats.nodesTotal + " online";
-      $("#thread-stat").textContent = stats.threadsPool + " threads";
+      $("#thread-stat").textContent = stats.threadsPool + (stats.threadsPool === 1 ? " thread" : " threads");
       $(".engine-dot").style.background = "";
     } catch (_) {
       $("#ping-badge").textContent = "Offline";
@@ -3309,6 +3313,7 @@
 
   $$("[data-icon]").forEach((element) =>
     element.insertAdjacentHTML("afterbegin", icon(element.dataset.icon)));
+  if (BROWSER_BACKEND) $(".engine-heading strong").textContent = "Browser engine";
   if (localStorage.getItem(SIDEBAR_KEY) === "rail") $("#sf-app-root").classList.add("rail");
   setDrawer(false);
   window.SFPreview.watchCards(cardPreviewSource);

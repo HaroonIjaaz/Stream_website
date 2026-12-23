@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "cp data/catalog.txt web/catalog.txt",
+  "outputDirectory": "web",
+  "headers": [
+    {
+      "source": "/(posters|vendor)/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+    }
+  ]
+}
